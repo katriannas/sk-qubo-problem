@@ -12,7 +12,7 @@ The comparisons use instances generated exactly as in Stefan's program: values f
 | Confidence greedy | +0.40% |
 | Look-ahead greedy | +0.18% |
 
-Positive means a higher energy than the table, which is the reference. None of the greedy algorithms goes below it. At N = 31 both greedy algorithms agree with the table within error, and the gap grows to +0.8% (confidence) and +0.5% (look-ahead) at N ≥ 1023.
+Positive means a higher energy than the table, which is the reference. None of the greedy algorithms goes below it beyond the error bars. At N = 31 both greedy algorithms agree with the table within error, and the gap grows to +0.8% (confidence) and +0.5% (look-ahead) at N ≥ 1023.
 
 ## Files
 
