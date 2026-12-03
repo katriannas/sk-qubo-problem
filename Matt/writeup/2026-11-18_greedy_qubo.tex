@@ -10,7 +10,7 @@
 \graphicspath{{figures/}}
 \captionsetup{font=small}
 
-\title{Strictly greedy $O(N^2)$ ground states for Stefan's Fig.~6 QUBO ensemble}
+\title{Strictly greedy $O(N^2)$ ground states for the paper's Fig.~6 QUBO ensemble}
 \author{}
 \date{2026-11-18}
 
@@ -24,14 +24,14 @@
   E(x) = -\sum_{i,j} q_{ij}\, x_i x_j, \qquad x_i \in \{0,1\},\ i = 1,\dots,N,
 \]
 where the sum runs over both orders of each off-diagonal pair and includes each diagonal term once, as
-$-q_{ii} x_i$. All results below use Stefan's ensemble exactly as his program generates it: $q$ is symmetric, every
+$-q_{ii} x_i$. All results below use the paper's ensemble exactly as the program behind its Fig.~6 generates it: $q$ is symmetric, every
 entry on or below the diagonal is nonzero with probability 0.1, and a nonzero entry is the integer part of $200(\tfrac12 - u)$,
 truncated toward zero, with $u$ uniform in $[0,1)$. So values run from $-99$ to $+99$, and $0$ is twice as likely as
 any other value. The quantity reported is the energy density $e = E/N^{3/2}$, averaged over random instances, for
 $N = 31$ to $4095$.
 
-\noindent\textbf{Stefan's Fig.~6 table:} For each $N$, the average of $e$ over 600 to 100\,000 instances, with its
-standard error, obtained with Stefan's own heuristic (his words). It is the only reference we score against. The
+\noindent\textbf{The paper's Fig.~6 table:} For each $N$, the average of $e$ over 600 to 100\,000 instances, with its
+standard error, obtained with the paper's heuristic. It is the only reference we score against. The
 error of a method at a given $N$ is $(\langle e\rangle - e_{\rm table})/|e_{\rm table}|$; negative means lower
 (better) energies than the table.
 
@@ -63,7 +63,7 @@ $O(N^2)$.
 
 All three start from $s = 0$, $f = h$, and end with the same descent.
 
-\noindent\textbf{Paper's greedy (baseline):} The greedy alignment described in Stefan's paper. Repeat $N$ times: fix the unfixed spin with the largest $|f_b|$ to
+\noindent\textbf{Paper's greedy (baseline):} The greedy alignment described in the paper. Repeat $N$ times: fix the unfixed spin with the largest $|f_b|$ to
 $s_b = \operatorname{sign}(f_b)$ and update $f$.
 
 \noindent\textbf{Confidence greedy:} Keep, for every spin, the remaining coupling strength
@@ -184,9 +184,9 @@ followed by the descent.
     instances    & 20k & 20k & 20k & 20k & 20k & 20k & 10k & 5000 & 2000 & 500 & 60 & \\
     \bottomrule
   \end{tabular}}
-  \caption{\textbf{Greedy energies against Stefan's table, on his ensemble:} Top: the table's average energy density,
+  \caption{\textbf{Greedy energies against the paper's Fig.~6 table, on its ensemble:} Top: the table's average energy density,
   the reference for everything else. Bottom: the error of each greedy algorithm against it;
-  ``paper's greedy'' is the greedy alignment described in Stefan's paper (largest $|f|$ first). The last column is the error averaged over the 11 sizes: how far, on average, each algorithm's energies sit above the table. Within error, no greedy algorithm goes below the table.}
+  ``paper's greedy'' is the greedy alignment described in the paper (largest $|f|$ first). The last column is the error averaged over the 11 sizes: how far, on average, each algorithm's energies sit above the table. Within error, no greedy algorithm goes below the table.}
   \label{tab:err}
 \end{table}
 
@@ -199,10 +199,10 @@ correction term does not reach them. The number in parentheses is the standard e
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_energy.pdf}
-  \caption{\textbf{Energies against the table on Stefan's ensemble:} (a) Average $e$ against $N$ for the table and
+  \caption{\textbf{Energies against the table on the paper's ensemble:} (a) Average $e$ against $N$ for the table and
   the three greedy rules. (b) The same as an error against the table, with the same symbols; error bars
   combine our standard error and the table's. All methods run on the same instances: 20\,000 per size at small $N$,
-  down to 60 at $N = 4095$. From our run on his ensemble and Stefan's Fig.~6 table.}
+  down to 60 at $N = 4095$. From our run on the paper's ensemble and its Fig.~6 table.}
   \label{fig:energy}
 \end{figure}
 
@@ -220,7 +220,7 @@ correction term does not reach them. The number in parentheses is the standard e
   \includegraphics[width=\textwidth]{fig_extrap.pdf}
   \caption{\textbf{Extrapolation to large $N$:} (a) $e$ against $1/N$ with the fits $e_\infty + a/N$ (dashed). The
   greedy rules stay above the table. (b) The same against
-  $N^{-2/3}$, which fits the table much worse. Fits use $N \ge 63$. From our run on his ensemble and Stefan's table.}
+  $N^{-2/3}$, which fits the table much worse. Fits use $N \ge 63$. From our run on the paper's ensemble and its Fig.~6 table.}
   \label{fig:extrap}
 \end{figure}
 
