@@ -19,7 +19,7 @@ Positive means a higher energy than the table. The table agrees with our best-fo
 
 | Path | What it is |
 |---|---|
-| `writeup/2026-11-18_greedy_qubo.pdf` | The writeup: algorithms, results, and the comparison with Stefan's program (LaTeX source and figures alongside) |
+| `writeup/2026-11-18_greedy_qubo.pdf` | The writeup: setup, both algorithms step by step, error table and figures (LaTeX source and figures alongside) |
 | `c/confidence_greedy.c` | Confidence greedy, **plain C** (CPU) |
 | `c/lookahead_greedy.c` | Look-ahead greedy, **plain C** (CPU) |
 | `cuda/confidence_greedy.cu` | Confidence greedy, **CUDA C** (NVIDIA GPU) |
