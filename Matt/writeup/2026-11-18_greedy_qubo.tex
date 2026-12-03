@@ -63,7 +63,7 @@ $O(N^2)$.
 
 All three start from $s = 0$, $f = h$, and end with the same descent.
 
-\noindent\textbf{Original greedy (baseline):} Repeat $N$ times: fix the unfixed spin with the largest $|f_b|$ to
+\noindent\textbf{Paper's greedy (baseline):} The greedy alignment described in Stefan's paper. Repeat $N$ times: fix the unfixed spin with the largest $|f_b|$ to
 $s_b = \operatorname{sign}(f_b)$ and update $f$.
 
 \noindent\textbf{Confidence greedy:} Keep, for every spin, the remaining coupling strength
@@ -169,23 +169,28 @@ followed by the descent.
 \end{minipage}}
 
 \begin{table}[H]
-  \centering\small\setlength{\tabcolsep}{4pt}
+  \centering\footnotesize\setlength{\tabcolsep}{2.2pt}
   \begin{tabular}{lrrrrrrrrrrr}
     \toprule
     $N$ & 31 & 44 & 63 & 80 & 100 & 127 & 160 & 255 & 511 & 1023 & 4095 \\
     \midrule
-    original     & $+0.49$ & $+0.58$ & $+0.45$ & $+0.49$ & $+0.58$ & $+0.47$ & $+0.52$ & $+0.59$ & $+0.71$ & $+0.87$ & $+0.79$ \\
+    \multicolumn{12}{l}{\textit{Reference: Stefan's Fig.~6 table (his heuristic), energy density $e$}} \\
+    $e$          & $-9.667$ & $-10.074$ & $-10.318$ & $-10.426$ & $-10.508$ & $-10.564$ & $-10.611$ & $-10.679$ & $-10.749$ & $-10.776$ & $-10.790$ \\
+    $\pm$        & 0.008 & 0.006 & 0.005 & 0.004 & 0.004 & 0.003 & 0.007 & 0.007 & 0.005 & 0.006 & 0.007 \\
+    \midrule
+    \multicolumn{12}{l}{\textit{Greedy algorithms: error against the table (\%), positive = higher energy}} \\
+    paper's greedy & $+0.49$ & $+0.58$ & $+0.45$ & $+0.49$ & $+0.58$ & $+0.47$ & $+0.52$ & $+0.59$ & $+0.71$ & $+0.87$ & $+0.79$ \\
     confidence   & $-0.02$ & $+0.22$ & $+0.17$ & $+0.25$ & $+0.38$ & $+0.29$ & $+0.35$ & $+0.47$ & $+0.64$ & $+0.84$ & $+0.79$ \\
     look-ahead   & $-0.09$ & $+0.11$ & $+0.02$ & $+0.07$ & $+0.17$ & $+0.07$ & $+0.10$ & $+0.17$ & $+0.32$ & $+0.49$ & $+0.49$ \\
-    best found   & $-0.19$ & $-0.01$ & $-0.11$ & $-0.09$ & $+0.00$ & $-0.11$ & $-0.09$ & $-0.05$ & $+0.06$ & $+0.20$ & $+0.21$ \\
     $\pm$        & 0.19 & 0.15 & 0.12 & 0.10 & 0.09 & 0.08 & 0.11 & 0.12 & 0.12 & 0.17 & 0.25 \\
     instances    & 20k & 20k & 20k & 20k & 20k & 20k & 10k & 5000 & 2000 & 500 & 60 \\
     \bottomrule
   \end{tabular}
-  \caption{\textbf{Error against the table on Stefan's ensemble (\%):} Positive means higher energy than the table.
-  ``Best found'' is the converged tabu search. The $\pm$ row is one standard error, combining ours and the table's;
-  it is dominated by instance-to-instance spread, which is shared by all four rows because they use the same
-  instances.}
+  \caption{\textbf{Greedy energies against Stefan's table, on his ensemble:} Top: the table's average energy density
+  and its standard error, the reference for everything else. Bottom: the error of each greedy algorithm against it;
+  ``paper's greedy'' is the greedy alignment described in Stefan's paper (largest $|f|$ first). The $\pm$ row is one
+  standard error, combining ours and the table's; it is dominated by instance-to-instance spread, which is shared by
+  the three rows because they use the same instances. Within error, no greedy algorithm goes below the table.}
   \label{tab:err}
 \end{table}
 

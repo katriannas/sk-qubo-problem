@@ -8,12 +8,11 @@ The comparisons use instances generated exactly as in Stefan's program: values f
 
 | Method | Error vs the Fig. 6 table |
 |---|---|
-| Original greedy (largest field first) | +0.59% |
+| Paper's greedy alignment (largest field first) | +0.59% |
 | Confidence greedy | +0.40% |
 | Look-ahead greedy | +0.18% |
-| Converged tabu search (best found, not greedy) | −0.02% |
 
-Positive means a higher energy than the table. The table agrees with our best-found energies, so it is consistent with average ground-state energies. At N = 31 both greedy algorithms agree with the table within error, and the gap grows to +0.8% (confidence) and +0.5% (look-ahead) at N ≥ 1023.
+Positive means a higher energy than the table, which is the reference. None of the greedy algorithms goes below it. At N = 31 both greedy algorithms agree with the table within error, and the gap grows to +0.8% (confidence) and +0.5% (look-ahead) at N ≥ 1023.
 
 ## Files
 
