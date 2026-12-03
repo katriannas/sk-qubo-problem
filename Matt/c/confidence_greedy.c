@@ -17,10 +17,12 @@
 //              instance.txt: first line N, then one line "i j q_ij" per nonzero entry (1-based, i <= j; i == j is a
 //              diagonal entry). Prints E, E/N^{3/2}, the time, and the 0/1 solution.
 //           ./confidence_greedy -gen N ninst seed
-//              Solves ninst random instances of the paper's Fig. 6 ensemble, generated as in the program behind it: every entry
+//              Solves ninst random instances of the Fig. 6 ensemble of [1], generated as in the program behind it: every entry
 //              on or below the diagonal is nonzero with probability 0.1, and a nonzero entry is (int)(200*(0.5-u)),
 //              truncated toward zero, u uniform in [0,1) (values -99..99, 0 twice as likely). Prints the mean of
 //              E/N^{3/2} +- standard error and the Fig. 6 table value where available.
+//
+// [1] S. Boettcher, Phys. Rev. Research 1, 033142 (2019), doi:10.1103/PhysRevResearch.1.033142
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -96,8 +98,8 @@ static uint64_t splitmix(uint64_t *s) {
     z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL; z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL; return z ^ (z >> 31);
 }
 static double unif(uint64_t *s) { return (splitmix(s) >> 11) * (1.0 / 9007199254740992.0); }   // 53-bit uniform in [0,1)
-static double value(uint64_t *s) { return (double)(int)(200.0 * (0.5 - unif(s))); }   // as in the program behind the paper's Fig. 6
-static void generate(Qubo *P, uint64_t seed) {   // one instance of the paper's Fig. 6 ensemble
+static double value(uint64_t *s) { return (double)(int)(200.0 * (0.5 - unif(s))); }   // as in the program behind Fig. 6 of [1]
+static void generate(Qubo *P, uint64_t seed) {   // one instance of the Fig. 6 ensemble of [1]
     int n = P->n; uint64_t s = seed;
     memset(P->q, 0, (size_t)n * n * sizeof(double));
     for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++)
@@ -107,7 +109,7 @@ static void generate(Qubo *P, uint64_t seed) {   // one instance of the paper's 
 }
 static double now(void) { struct timespec t; timespec_get(&t, TIME_UTC); return t.tv_sec + 1e-9 * t.tv_nsec; }
 
-// <E/N^{3/2}> in the paper's Fig. 6 table
+// <E/N^{3/2}> in the Fig. 6 table of [1]
 static const double REF[][2] = { {31, -9.666594}, {44, -10.073529}, {63, -10.317722}, {80, -10.425666}, {100, -10.508364},
     {127, -10.563889}, {160, -10.611198}, {255, -10.678669}, {511, -10.749101}, {1023, -10.775857}, {4095, -10.790297} };
 

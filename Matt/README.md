@@ -1,14 +1,14 @@
 # Matt: strictly greedy O(N²) algorithms for QUBO ground states
 
-Two greedy algorithms for the paper's Fig. 6 QUBO ensemble. In both, every spin is fixed once along its local field, and afterwards only flips that lower the energy are made. They differ in the order in which spins are fixed. The writeup explains both step by step and compares them with the Fig. 6 table.
+Two greedy algorithms for the QUBO ensemble of Fig. 6 in [1]. In both, every spin is fixed once along its local field, and afterwards only flips that lower the energy are made. They differ in the order in which spins are fixed. The writeup explains both step by step and compares them with the Fig. 6 table.
 
-## Results on the paper's ensemble
+## Results on the Fig. 6 ensemble of [1]
 
-The comparisons use instances generated exactly as in the program behind the paper's Fig. 6: values from −99 to +99 and a 10%-filled diagonal. The errors are averaged over the 11 table sizes, N = 31 to 4095.
+The comparisons use instances generated exactly as in the program behind Fig. 6 of [1]: values from −99 to +99 and a 10%-filled diagonal. The errors are averaged over the 11 table sizes, N = 31 to 4095.
 
 | Method | Error vs the Fig. 6 table |
 |---|---|
-| Paper's greedy alignment (largest field first) | +0.59% |
+| Greedy alignment of [1] (largest field first) | +0.59% |
 | Confidence greedy | +0.40% |
 | Look-ahead greedy | +0.18% |
 
@@ -53,7 +53,11 @@ Each program has two modes:
 
 ```
 ./lookahead_greedy instance.txt       # first line N, then "i j q_ij" per nonzero entry (1-based, i <= j; i == j is the diagonal)
-./lookahead_greedy -gen 1023 100 1    # 100 random instances of the paper's ensemble at N = 1023: mean ± SE and the table value
+./lookahead_greedy -gen 1023 100 1    # 100 random instances of the ensemble of [1] at N = 1023: mean ± SE and the table value
 ```
 
 The energy is E = −Σ_{i,j} q_ij x_i x_j, summed over both orders of each off-diagonal pair and with each diagonal term once. Results are reported as E/N^{3/2}.
+
+## References
+
+[1] S. Boettcher, "Analysis of the relation between quadratic unconstrained binary optimization and the spin-glass ground-state problem," Phys. Rev. Research **1**, 033142 (2019), [doi:10.1103/PhysRevResearch.1.033142](https://doi.org/10.1103/PhysRevResearch.1.033142).

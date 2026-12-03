@@ -14,6 +14,8 @@
 //           (-fmad=false keeps the floating-point rounding identical to the C version)
 // Run:      ./lookahead_greedy instance.txt           same input format and output as the C version
 //           ./lookahead_greedy -gen N ninst seed      same instances as the C version (generated on the CPU)
+//
+// [1] S. Boettcher, Phys. Rev. Research 1, 033142 (2019), doi:10.1103/PhysRevResearch.1.033142
 #include <cuda_runtime.h>
 #include <math.h>
 #include <stdint.h>
@@ -132,8 +134,8 @@ static uint64_t splitmix(uint64_t *s) {
     z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL; z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL; return z ^ (z >> 31);
 }
 static double unif(uint64_t *s) { return (splitmix(s) >> 11) * (1.0 / 9007199254740992.0); }   // 53-bit uniform in [0,1)
-static double value(uint64_t *s) { return (double)(int)(200.0 * (0.5 - unif(s))); }   // as in the program behind the paper's Fig. 6
-static void generate(int n, double *q, double *d, double *h, uint64_t seed) {   // the paper's Fig. 6 ensemble
+static double value(uint64_t *s) { return (double)(int)(200.0 * (0.5 - unif(s))); }   // as in the program behind Fig. 6 of [1]
+static void generate(int n, double *q, double *d, double *h, uint64_t seed) {   // the Fig. 6 ensemble of [1]
     uint64_t s = seed;
     memset(q, 0, (size_t)n * n * sizeof(double));
     for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++)
