@@ -36,7 +36,7 @@ __device__ void block_argmax(double &v, int &i, double *sv, int *si) {
     if (lane == 0) { sv[w] = v; si[w] = i; }
     __syncthreads();
     if (w == 0) {
-        v = lane < THREADS / 32 ? sv[lane] : -INFINITY; i = lane < THREADS / 32 ? si[lane] : -1;
+        v = lane < THREADS / 32 ? sv[lane] : -HUGE_VAL; i = lane < THREADS / 32 ? si[lane] : -1;
         for (int o = 16; o > 0; o >>= 1) {
             double v2 = __shfl_down_sync(0xffffffffu, v, o); int i2 = __shfl_down_sync(0xffffffffu, i, o);
             if (v2 > v || (v2 == v && i2 >= 0 && (i < 0 || i2 < i))) { v = v2; i = i2; }
